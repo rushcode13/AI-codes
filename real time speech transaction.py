@@ -1,13 +1,12 @@
-
 import speech_recognition as sr
 import pyttsx3
 from googletrans import Translator
+import asyncio
 
-def speak(text):
+def speak(text,language="en"):
     engine = pyttsx3.init()
     engine.setProperty('rate', 150)
-    engine.say(text)
-    engine.runAndWait()
+    voices=engine.getProperty("voices")
 
     if language == "en":
             engine.setProperty('voice', voices[0].id)  # Default English voice
@@ -66,17 +65,17 @@ def display_language_options():
     }
     return language_dict.get(choice, "es")  # Default to Spanish if invalid input
 
-def main():
+async def main():
     # Step 1: Display language options and get user's choice
     target_language = display_language_options()
      # Step 2: Speech-to-Text (recognizing English speech)
     original_text = speech_to_text()
     if original_text:
         # Step 3: Translate to selected target language
-        translated_text = translate_text(original_text, target_language=target_language)
+        translated_text = await translate_text(original_text, target_language=target_language)
         # Step 4: Text-to-Speech (Translate output and speak it)
         speak(translated_text, language="en")  # Speak the translation in English
         print("✅ Translation spoken out!")
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())
