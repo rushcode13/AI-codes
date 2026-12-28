@@ -1,4 +1,4 @@
-from groq import generate_response
+from groq_helpet import generate_response
 import time
 def temperature_prompt_activity():
     print("ADVANCED PROMPT ENGINEERING WITH TEMPERATURE AND INSTRUCTION")
@@ -56,3 +56,5 @@ def temperature_prompt_activity():
     if __name__ == "__main__":
         temperature_prompt_activity()
         bonus_stream()
+
+
